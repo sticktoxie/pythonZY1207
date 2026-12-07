@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>发布失物 / 招领信息</h2>
+    <p class="hint">带 * 为必填项。请勿发布真实身份证号、银行卡号等敏感信息。</p>
+    <form method="POST" action="{{ url_for('publish') }}">
+        <label>信息类型 *</label>
+        <select name="type">
+            <option value="">-- 请选择 --</option>
+            {% for key, label in types.items() %}
+            <option value="{{ key }}" {% if form.get('type') == key %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+
+        <label>标题 *</label>
+        <input name="title" value="{{ form.get('title', '') }}" placeholder="例如：在图书馆三楼捡到一张校园卡">
+        <p class="hint">2-30 个字符。</p>
+
+        <div class="form-row">
+            <div>
+                <label>物品分类 *</label>
+                <select name="category">
+                    <option value="">-- 请选择 --</option>
+                    {% for c in categories %}
+                    <option value="{{ c }}" {% if form.get('category') == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>丢失 / 拾取日期 *</label>
+                <input type="date" name="date" value="{{ form.get('date', '') }}">
+            </div>
+        </div>
+
+        <label>地点 *</label>
+        <input name="place" value="{{ form.get('place', '') }}" placeholder="例如：图书馆三层东侧自习区">
+
+        <label>物品描述 *</label>
+        <textarea name="description" placeholder="请描述物品外观、特征等，便于失主辨认">{{ form.get('description', '') }}</textarea>
+        <p class="hint">5-200 个字符。</p>
+
+        <label>联系方式 *</label>
+        <input name="contact" value="{{ form.get('contact', '') }}" placeholder="11 位手机号或邮箱">
+        <p class="hint">用于失主与拾取者联系，请确认填写正确。</p>
+
+        <p style="margin-top:20px;">
+            <button class="btn" type="submit">提交发布</button>
+            <a class="btn ghost" href="{{ url_for('index') }}">取消</a>
+        </p>
+    </form>
+</div>
+{% endblock %}
