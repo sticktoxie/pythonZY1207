@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="font-size:20px; color:#14507a;">信息列表（共 {{ items|length }} 条）</h1>
+
+{% for item in items %}
+<div class="card">
+    <h2>{{ item.title }}</h2>
+    <p>
+        <span class="tag {{ item.type }}">{{ types[item.type] }}</span>
+        <span class="tag">{{ item.category }}</span>
+        <span class="tag">{{ item.place }}</span>
+        <span class="tag">{{ item.date }}</span>
+        <span class="tag {% if item.status == 'claimed' %}claimed{% endif %}">
+            {{ status_map[item.status] }}
+        </span>
+    </p>
+    <p style="color:#555; line-height:1.7;">{{ item.description }}</p>
+    <a class="btn" href="{{ url_for('detail', item_id=item.id) }}">查看详情 / 认领 →</a>
+</div>
+{% else %}
+<div class="card" style="text-align:center; padding:40px; color:#888;">
+    <p>暂无符合条件的信息。</p>
+    <a class="btn" href="{{ url_for('publish') }}">去发布一条</a>
+</div>
+{% endfor %}
+{% endblock %}

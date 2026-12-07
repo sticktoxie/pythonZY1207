@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>中国传媒大学 · 校园失物招领</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0;
+               background: #f4f6f8; color: #2b2b2b; }
+        nav { background: #14507a; color: #fff; padding: 14px 32px; font-size: 20px;
+              font-weight: bold; display: flex; justify-content: space-between;
+              align-items: center; flex-wrap: wrap; gap: 8px; }
+        nav .links a { color: #fff; text-decoration: none; margin-left: 22px;
+                       font-size: 14px; font-weight: normal; opacity: .92; }
+        nav .links a:hover { opacity: 1; text-decoration: underline; }
+        .wrap { max-width: 900px; margin: 24px auto; padding: 0 16px 40px; }
+        .flash { padding: 12px 18px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+        .flash.success { background: #e3f2e7; color: #2e7d32; }
+        .flash.error { background: #fdeaea; color: #c62828; }
+        .card { background: #fff; border-radius: 8px; padding: 20px 24px;
+                margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        .card h2 { margin: 0 0 8px; color: #14507a; font-size: 20px; }
+        .tag { display: inline-block; background: #e9f1f7; color: #14507a;
+               border-radius: 4px; padding: 2px 10px; font-size: 13px; margin: 0 8px 6px 0; }
+        .tag.lost { background: #fff1e6; color: #c05621; }
+        .tag.found { background: #e6f6ef; color: #1f7a4d; }
+        .tag.claimed { background: #eceff1; color: #78909c; }
+        .btn { display: inline-block; background: #14507a; color: #fff; padding: 9px 22px;
+               border-radius: 6px; text-decoration: none; border: none; cursor: pointer;
+               font-size: 14px; }
+        .btn:hover { background: #0e3c5c; }
+        .btn.ghost { background: #fff; color: #14507a; border: 1px solid #14507a; }
+        input, select, textarea { padding: 8px 10px; border: 1px solid #c9d2da;
+                                  border-radius: 5px; width: 100%; font-family: inherit;
+                                  font-size: 14px; }
+        textarea { min-height: 90px; resize: vertical; }
+        label { display: block; color: #555; font-size: 14px; margin: 14px 0 6px; }
+        .form-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .form-row > div { flex: 1 1 220px; }
+        .hint { color: #8a949c; font-size: 12px; margin-top: 4px; }
+        .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .stat { background: #fff; border-radius: 8px; padding: 14px 22px;
+                box-shadow: 0 1px 4px rgba(0,0,0,.06); font-size: 14px; color: #666; }
+        .stat b { display: block; font-size: 24px; color: #14507a; }
+        footer { text-align: center; color: #98a2aa; font-size: 12px; padding: 10px 0 24px; }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <span>中国传媒大学 · 校园失物招领</span>
+        <span class="links">
+            <a href="{{ url_for('index') }}">首页</a>
+        </span>
+    </nav>
+    <div class="wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+    <footer>教学演示项目 · 所有信息均为虚构，请勿当真</footer>
+</body>
+</html>

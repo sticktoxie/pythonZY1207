@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "type": "found",
+    "title": "图书馆三楼捡到蓝色校园卡",
+    "category": "证件卡片",
+    "place": "图书馆三层东侧自习区",
+    "date": "2026-12-05",
+    "description": "蓝色卡套，背面贴有一张卡通贴纸，卡面姓名首字为「李」。已交至图书馆一层服务台。",
+    "contact": "13800001234",
+    "status": "open",
+    "created_at": "2026-12-05 16:20",
+    "claimant": null
+  },
+  {
+    "id": 2,
+    "type": "lost",
+    "title": "寻找一副白色无线耳机",
+    "category": "电子产品",
+    "place": "综合楼二层书吧",
+    "date": "2026-12-04",
+    "description": "白色充电盒，盒盖内侧有一道浅划痕，耳机柄上有小号硅胶套。12 月 4 日下午在书吧靠窗座位遗失。",
+    "contact": "lin.student@cuc.edu.cn",
+    "status": "claimed",
+    "created_at": "2026-12-04 19:05",
+    "claimant": {
+      "name": "林同学",
+      "student_id": "20260101234",
+      "note": "可以提供购买记录，充电盒内侧有划痕。",
+      "time": "2026-12-05 09:12"
+    }
+  },
+  {
+    "id": 3,
+    "type": "found",
+    "title": "操场看台捡到黑色保温杯",
+    "category": "其他",
+    "place": "操场东侧看台第三排",
+    "date": "2026-12-06",
+    "description": "黑色不锈钢保温杯，杯身贴有「中传运动会」贴纸，杯盖为按压式。暂存于体育部办公室。",
+    "contact": "13900005678",
+    "status": "open",
+    "created_at": "2026-12-06 10:40",
+    "claimant": null
+  },
+  {
+    "id": 4,
+    "type": "lost",
+    "title": "寻找《传播学概论》教材",
+    "category": "书籍资料",
+    "place": "一教 204 教室",
+    "date": "2026-12-03",
+    "description": "书内有大量荧光笔笔记，扉页写有姓名和班级，最后一页夹着一张思维导图。",
+    "contact": "wang.student@cuc.edu.cn",
+    "status": "open",
+    "created_at": "2026-12-03 21:15",
+    "claimant": null
+  }
+]
