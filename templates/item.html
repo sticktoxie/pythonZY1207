@@ -27,6 +27,27 @@
     </p>
     <p style="color:#78909c; font-size:13px;">该物品已完成认领登记，如信息有误请联系管理员。</p>
 </div>
+{% else %}
+<div class="card">
+    <h3 style="color:#14507a; margin-top:0;">我要认领</h3>
+    <p class="hint">请如实填写信息，登记后携带学生证到校失物招领处核验。</p>
+    <form method="POST" action="{{ url_for('claim', item_id=item.id) }}">
+        <div class="form-row">
+            <div>
+                <label>姓名 *</label>
+                <input name="name" value="{{ claim_form.get('name', '') }}" placeholder="请输入真实姓名">
+            </div>
+            <div>
+                <label>学号 *</label>
+                <input name="student_id" value="{{ claim_form.get('student_id', '') }}" placeholder="11 位数字（中传学号）">
+            </div>
+        </div>
+        <label>认领说明 *</label>
+        <textarea name="note" placeholder="请描述物品特征以证明归属，例如：卡套为蓝色，背面贴有卡通贴纸">{{ claim_form.get('note', '') }}</textarea>
+        <p class="hint">说明需 4-100 个字符。</p>
+        <button class="btn" type="submit">提交认领</button>
+    </form>
+</div>
 {% endif %}
 
 <a class="btn ghost" href="{{ url_for('index') }}">← 返回列表</a>
