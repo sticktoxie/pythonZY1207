@@ -6,6 +6,30 @@
     <div class="stat"><b>{{ stats.claimed }}</b>已认领</div>
 </div>
 
+<div class="card">
+    <form method="GET" action="{{ url_for('index') }}">
+        <div class="form-row">
+            <div>
+                <label>关键词（标题 / 地点 / 描述）</label>
+                <input name="q" value="{{ keyword }}" placeholder="例如：校园卡、图书馆">
+            </div>
+            <div>
+                <label>信息类型</label>
+                <select name="type">
+                    <option value="">全部类型</option>
+                    {% for key, label in types.items() %}
+                    <option value="{{ key }}" {% if type_filter == key %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div style="display:flex; align-items:flex-end; gap:8px;">
+                <button class="btn" type="submit">筛选</button>
+                <a class="btn ghost" href="{{ url_for('index') }}">重置</a>
+            </div>
+        </div>
+    </form>
+</div>
+
 <h1 style="font-size:20px; color:#14507a;">信息列表（共 {{ items|length }} 条）</h1>
 
 {% for item in items %}
