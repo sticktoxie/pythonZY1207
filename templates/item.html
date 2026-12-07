@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>{{ item.title }}</h2>
+    <p>
+        <span class="tag {{ item.type }}">{{ types[item.type] }}</span>
+        <span class="tag">{{ item.category }}</span>
+        <span class="tag {% if item.status == 'claimed' %}claimed{% endif %}">{{ status_map[item.status] }}</span>
+    </p>
+    <p style="line-height:1.9;">
+        <b>地点：</b>{{ item.place }}<br>
+        <b>日期：</b>{{ item.date }}<br>
+        <b>描述：</b>{{ item.description }}<br>
+        <b>联系方式：</b>{{ item.contact }}<br>
+        <b>发布时间：</b>{{ item.created_at }}
+    </p>
+</div>
+
+{% if item.status == "claimed" %}
+<div class="card">
+    <h3 style="color:#14507a; margin-top:0;">认领信息</h3>
+    <p style="line-height:1.9;">
+        <b>认领人：</b>{{ item.claimant.name }}<br>
+        <b>学号：</b>{{ item.claimant.student_id }}<br>
+        <b>说明：</b>{{ item.claimant.note }}<br>
+        <b>登记时间：</b>{{ item.claimant.time }}
+    </p>
+    <p style="color:#78909c; font-size:13px;">该物品已完成认领登记，如信息有误请联系管理员。</p>
+</div>
+{% endif %}
+
+<a class="btn ghost" href="{{ url_for('index') }}">← 返回列表</a>
+{% endblock %}
