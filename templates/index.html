@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="stats">
+    <div class="stat"><b>{{ stats.total }}</b>全部信息</div>
+    <div class="stat"><b>{{ stats.open }}</b>待认领</div>
+    <div class="stat"><b>{{ stats.claimed }}</b>已认领</div>
+</div>
+
 <h1 style="font-size:20px; color:#14507a;">信息列表（共 {{ items|length }} 条）</h1>
 
 {% for item in items %}
