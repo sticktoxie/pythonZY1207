@@ -2,7 +2,7 @@
 {% block content %}
 <div class="card">
     <h2>发布失物 / 招领信息</h2>
-    <p class="hint">带 * 为必填项。</p>
+    <p class="hint">带 * 为必填项。请勿发布真实身份证号、银行卡号等敏感信息。</p>
     <form method="POST" action="{{ url_for('publish') }}">
         <label>信息类型 *</label>
         <select name="type">
@@ -14,6 +14,7 @@
 
         <label>标题 *</label>
         <input name="title" value="{{ form.get('title', '') }}" placeholder="例如：在图书馆三楼捡到一张校园卡">
+        <p class="hint">2-30 个字符。</p>
 
         <div class="form-row">
             <div>
@@ -36,9 +37,11 @@
 
         <label>物品描述 *</label>
         <textarea name="description" placeholder="请描述物品外观、特征等，便于失主辨认">{{ form.get('description', '') }}</textarea>
+        <p class="hint">5-200 个字符。</p>
 
         <label>联系方式 *</label>
         <input name="contact" value="{{ form.get('contact', '') }}" placeholder="11 位手机号或邮箱">
+        <p class="hint">用于失主与拾取者联系，请确认填写正确。</p>
 
         <p style="margin-top:20px;">
             <button class="btn" type="submit">提交发布</button>
