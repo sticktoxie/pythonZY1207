@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="text-align:center; padding:60px 24px;">
+    <h1 style="color:#c62828; font-size:52px; margin:0;">404</h1>
+    <p style="color:#666;">这条失物 / 招领信息不存在，可能已被删除或链接有误。</p>
+    <p>
+        <a class="btn" href="{{ url_for('index') }}">返回首页</a>
+        <a class="btn ghost" href="{{ url_for('publish') }}">发布一条信息</a>
+    </p>
+</div>
+{% endblock %}
